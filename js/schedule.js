@@ -59,6 +59,17 @@ function populateSchedule(schedule) {
   startDate = Date.parseString(schedule.meetings.first()).getTime();
   endDate = Date.parseString(schedule.meetings.last()).getTime();
 
+  var expandAll = document.createElement("button");
+  expandAll.type = "button";
+  appendTextChild(expandAll, "Expand all sessions");
+  expandAll.onclick = function() {
+    div.select("dl > dt > img").each(function(img) {
+      img.parentNode.siblings().invoke('show');
+      img.src = "img/expanded.gif";
+    });
+  };
+  div.appendChild(expandAll);
+
   // Add the information about the review of Java
   if (schedule.review) {
     reviewInformation(div, hasDatePassed(new Date(startDate)), schedule.review);
